@@ -28,4 +28,5 @@ Most records have links to their parent record as their first attribute. You can
 ## Identifier Search
 
 If you find it too slow to click your way through the dataset to get where you want to go, you may use the Identifier Search. Most Magma models are given a unique string identifier; simply type this into the Identifier box and click to navigate to your desired record.
+
 [[images/identifier.png]]
