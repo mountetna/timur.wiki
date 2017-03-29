@@ -20,10 +20,12 @@ Here we only wish to show records where the value of column_1 is exactly 'foo' (
 There are several column comparison operators:  
 
     = exact string match or numeric equality
-    < or > alphabetic, numeric or date comparison (dates are in this format: 2015-01-01@23:00
+    < or > alphabetic, numeric or date comparison
     ~ case-insensitive regular expression match
 
 This last is extremely powerful (if you know regular expressions), but is most often useful for doing case-insensitive matches within a column (i.e., not exact strings), for example, column_1~foo.
+
+Dates are in this format: 2015-01-01@23:00
 
 By combining terms we can generate more precise subsets of the table for export. For example the query:
 
