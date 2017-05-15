@@ -74,7 +74,7 @@ See [[TimurLang]] for a full function reference.
 
 # Querying data
 
-Most of the time your manifest will start off with some data queries and follow up with some calculation. Queries ask for data from the [Magma Query API](Magma Query API). You can read up on how to construct a Magma Query on the Magma wiki.
+Most of the time your manifest will start off with some data queries and follow up with some calculation. Queries ask for data from the [Magma Query API](https://github.com/mountetna/magma/wiki/Query). You can read up on how to construct a Magma Query on the Magma wiki.
 
 Timur provides two function interfaces to the Magma Query API.
 
