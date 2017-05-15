@@ -11,5 +11,8 @@ Change data values, upload files.
 ### [[Searching]]
 Make a query to retrieve a large dataset. Download it as a spreadsheet.
 
+### [[Manifests]]
+Query data and run calculations using Timur's manifests interface.
+
 ### [[Plotting]]
 Make plots based on queries of the data.
