@@ -89,3 +89,18 @@ The second generates a Matrix of data by splitting the question into a "row part
     @matrix = table( @row_part, @column_parts )
 
 The row_part is a Vector specifying the first half of a question, which maps the entity we are interested in (in this example, all Colorectal samples). The column_parts is a Vector of Vectors, with labels as column names, specifying the second half of a question for each column, which reduces the mapped entity to a specific value (in this example, the sample_name and date_of_digest).
+
+# Macros
+
+It's cumbersome typing out the same query over and over again. To make your life easier and your scripts cleaner, you can use macros.
+
+Here is an example of how to construct a table query using macros:
+
+    @indication = {['sample', ['patient', 'experiment', 'name', '::equals', %1] ]}
+    @population_fraction = {['population', [ 'name', '::equals', %1 ], [ 'stain', '::equals', %2 ], '::first', 'count' ]}
+    @colorectal_table = table(@indication('Colorectal'), [
+      cd45_count: @population_fraction('CD45+', 'sort'),
+      live_count: @population_fraction('Live', 'sort')
+    ])
+
+We define a macro using curly braces {}. Inside we can put any expression we like. We invoke the macro using the variable reference: @variable_name( ... args ... ). All of the arguments must be String expressions. Each of the arguments is substituted for the corresponding argument symbol (%1 for the first argument, %2 for the second, etc.) and then evaluated.
