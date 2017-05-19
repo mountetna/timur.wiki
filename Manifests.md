@@ -96,8 +96,8 @@ It's cumbersome typing out the same query over and over again. To make your life
 
 Here is an example of how to construct a table query using macros:
 
-    @indication = {['sample', ['patient', 'experiment', 'name', '::equals', %1] ]}
-    @population_fraction = {['population', [ 'name', '::equals', %1 ], [ 'stain', '::equals', %2 ], '::first', 'count' ]}
+    @indication = {['sample', ['patient', 'experiment', 'name', '::equals', '%1' ] ]}
+    @population_fraction = {['population', [ 'name', '::equals', '%1' ], [ 'stain', '::equals', '%2' ], '::first', 'count' ]}
     @colorectal_table = table(@indication('Colorectal'), [
       cd45_count: @population_fraction('CD45+', 'sort'),
       live_count: @population_fraction('Live', 'sort')
