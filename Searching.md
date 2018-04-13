@@ -1,7 +1,6 @@
-The Search page on Timur allows you to search and retrieve records in bulk. 
-[[images/search.png]]
+The Search page on Timur allows you to search and retrieve records in bulk.
 
-Select a model and Search to retrieve records in table form. Once you have performed a search you may also download records as a TSV (tab-separated value) file to open in your favorite spreadsheet application or script.
+Select a model and Search to retrieve records in table form. You may also download records as a TSV (tab-separated value) file to open in Excel, R, Python, etc.
 
 ### Filtering
 
