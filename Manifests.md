@@ -96,11 +96,12 @@ It's cumbersome typing out the same query over and over again. To make your life
 
 Here is an example of how to construct a table query using macros:
 
-    @indication = {['sample', ['patient', 'experiment', 'name', '::equals', '%1' ] ]}
+    @indication = {'sample', ['patient', 'experiment', 'name', '::equals', '%1' ], '::all'}
     @population_fraction = {['population', [ 'name', '::equals', '%1' ], [ 'stain', '::equals', '%2' ], '::first', 'count' ]}
-    @colorectal_table = table(@indication('Colorectal'), [
-      cd45_count: @population_fraction('CD45+', 'sort'),
-      live_count: @population_fraction('Live', 'sort')
+    @colorectal_table = table([ @indication('Colorectal'), [
+        cd45_count: @population_fraction('CD45+', 'sort'),
+        live_count: @population_fraction('Live', 'sort')
+      ]
     ])
 
 We define a macro using curly braces {}. Inside we can put any expression we like. We invoke the macro using the variable reference: @variable_name( ... args ... ). All of the arguments must be String expressions. Each of the arguments is substituted for the corresponding argument symbol (%1 for the first argument, %2 for the second, etc.) and then evaluated.
