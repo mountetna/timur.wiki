@@ -84,9 +84,9 @@ The first is a "raw" interface which merely asks Magma a "question" and returns 
 
 The second generates a Matrix of data by splitting the question into a "row part" and various "column parts", e.g.
 
-    @row_part = [ 'sample', [ 'patient', 'experiment', 'name', '::equals', 'Colorectal' ] ]
+    @row_part = [ 'sample', [ 'patient', 'experiment', 'name', '::equals', 'Colorectal' ], '::all' ]
     @column_parts = [ name: [ 'sample_name' ], date_of_digest: [ 'date_of_digest' ] ]
-    @matrix = table( @row_part, @column_parts )
+    @matrix = table( concat( @row_part, [  @column_parts ] ) )
 
 The row_part is a Vector specifying the first half of a question, which maps the entity we are interested in (in this example, all Colorectal samples). The column_parts is a Vector of Vectors, with labels as column names, specifying the second half of a question for each column, which reduces the mapped entity to a specific value (in this example, the sample_name and date_of_digest).
 
