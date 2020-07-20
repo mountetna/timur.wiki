@@ -20,9 +20,11 @@ There are several column comparison operators:
 
     = exact string match or numeric equality
     < or > alphabetic, numeric or date comparison
-    ~ case-insensitive regular expression match
+    ~ case-sensitive regular expression match
 
-This last is extremely powerful (if you know regular expressions), but is most often useful for doing case-insensitive matches within a column (i.e., not exact strings), for example, column_1~foo.
+This last is extremely powerful (if you know regular expressions), but is most often useful for doing case-sensitive matches within a column (i.e., not exact strings), for example, column_1~foo.
+
+**NOTE:** since string filters are case-sensitive, you will get different results for `column_1~foo` and `column_1~Foo`.
 
 Dates are in this format: 2015-01-01@23:00
 
